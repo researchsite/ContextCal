@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="780" height="970" viewBox="0 0 780 970" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    </style>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f1117"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="780" height="970" fill="url(#bg)" rx="16"/>
+  <rect x="1" y="1" width="778" height="968" fill="none" stroke="#2d3250" stroke-width="1" rx="16"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="780" height="56" fill="#1e2130" rx="16"/>
+  <rect x="0" y="40" width="780" height="16" fill="#1e2130"/>
+  <text x="390" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="white">ContextCal — Agentic Workflow</text>
+
+  <!-- Legend -->
+  <rect x="40" y="68" width="12" height="12" rx="3" fill="#3b82f6"/>
+  <text x="58" y="79" font-size="11" fill="#9ca3af">Human</text>
+  <rect x="120" y="68" width="12" height="12" rx="3" fill="#8b5cf6"/>
+  <text x="138" y="79" font-size="11" fill="#9ca3af">LLM (Nebius)</text>
+  <rect x="235" y="68" width="12" height="12" rx="3" fill="#10b981"/>
+  <text x="253" y="79" font-size="11" fill="#9ca3af">Python (Deterministic)</text>
+  <rect x="395" y="68" width="12" height="12" rx="3" fill="#f59e0b"/>
+  <text x="413" y="79" font-size="11" fill="#9ca3af">System / Agent</text>
+
+  <!-- ═══════════════ STEP 1 ═══════════════ -->
+  <rect x="40" y="100" width="96" height="56" rx="8" fill="#3b82f6"/>
+  <text x="88" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="white">HUMAN</text>
+  <text x="88" y="139" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">Organizer</text>
+  <rect x="146" y="100" width="594" height="56" rx="8" fill="#1e2130" stroke="#3b82f6" stroke-width="1"/>
+  <text x="164" y="124" font-size="14" font-weight="600" fill="white">Organizer Creates Meeting Session</text>
+  <text x="164" y="143" font-size="11" fill="#9ca3af">Sets title, date range (e.g. "next week"), and participant names</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="390" y1="156" x2="390" y2="182" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,182 397,182 390,192" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 2 ═══════════════ -->
+  <rect x="40" y="194" width="96" height="56" rx="8" fill="#f59e0b"/>
+  <text x="88" y="217" text-anchor="middle" font-size="10" font-weight="700" fill="white">SYSTEM</text>
+  <text x="88" y="233" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">Agent</text>
+  <rect x="146" y="194" width="594" height="56" rx="8" fill="#1e2130" stroke="#f59e0b" stroke-width="1"/>
+  <text x="164" y="218" font-size="14" font-weight="600" fill="white">Unique Token Links Generated</text>
+  <text x="164" y="237" font-size="11" fill="#9ca3af">SHA-256 secure token per participant → stored in SQLite → shareable links created</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="390" y1="250" x2="390" y2="276" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,276 397,276 390,286" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 3 ═══════════════ -->
+  <rect x="40" y="288" width="96" height="56" rx="8" fill="#3b82f6"/>
+  <text x="88" y="311" text-anchor="middle" font-size="10" font-weight="700" fill="white">HUMAN</text>
+  <text x="88" y="327" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">Participants</text>
+  <rect x="146" y="288" width="594" height="56" rx="8" fill="#1e2130" stroke="#3b82f6" stroke-width="1"/>
+  <text x="164" y="312" font-size="14" font-weight="600" fill="white">Participants Respond in Any Language</text>
+  <text x="164" y="331" font-size="11" fill="#9ca3af">Free-text typed or spoken (Whisper STT) — no calendar access required</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="390" y1="344" x2="390" y2="370" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,370 397,370 390,380" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 4 ═══════════════ -->
+  <rect x="40" y="382" width="96" height="56" rx="8" fill="#8b5cf6"/>
+  <text x="88" y="405" text-anchor="middle" font-size="10" font-weight="700" fill="white">LLM</text>
+  <text x="88" y="421" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">Llama-3.3-70B</text>
+  <rect x="146" y="382" width="594" height="56" rx="8" fill="#1e2130" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="164" y="406" font-size="14" font-weight="600" fill="white">Parse Free-Text → Structured JSON</text>
+  <text x="164" y="425" font-size="11" fill="#9ca3af">Extracts: timezone, time windows, hard constraints, soft preferences, flexibility flag</text>
+
+  <!-- Arrow 4→5 -->
+  <line x1="390" y1="438" x2="390" y2="464" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,464 397,464 390,474" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 5 ═══════════════ -->
+  <rect x="40" y="476" width="96" height="56" rx="8" fill="#10b981"/>
+  <text x="88" y="499" text-anchor="middle" font-size="10" font-weight="700" fill="white">PYTHON</text>
+  <text x="88" y="515" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">pytz / zoneinfo</text>
+  <rect x="146" y="476" width="594" height="56" rx="8" fill="#1e2130" stroke="#10b981" stroke-width="1"/>
+  <text x="164" y="500" font-size="14" font-weight="600" fill="white">Normalize All Timezones → UTC</text>
+  <text x="164" y="519" font-size="11" fill="#9ca3af">IST → UTC, PST → UTC, CET → UTC … deterministic conversion, zero LLM involvement</text>
+
+  <!-- Arrow 5→6 -->
+  <line x1="390" y1="532" x2="390" y2="558" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,558 397,558 390,568" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 6 ═══════════════ -->
+  <rect x="40" y="570" width="96" height="56" rx="8" fill="#10b981"/>
+  <text x="88" y="593" text-anchor="middle" font-size="10" font-weight="700" fill="white">PYTHON</text>
+  <text x="88" y="609" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">Interval Math</text>
+  <rect x="146" y="570" width="594" height="56" rx="8" fill="#1e2130" stroke="#10b981" stroke-width="1"/>
+  <text x="164" y="594" font-size="14" font-weight="600" fill="white">Compute Slot Overlap (Deterministic Math)</text>
+  <text x="164" y="613" font-size="11" fill="#9ca3af">Event-sweep intersection across N participants → best slots ranked by coverage %</text>
+
+  <!-- Branch indicator -->
+  <rect x="590" y="636" width="152" height="28" rx="6" fill="#1e2130" stroke="#ef4444" stroke-width="1"/>
+  <text x="666" y="654" text-anchor="middle" font-size="10" fill="#ef4444">↗ No overlap → near-miss path</text>
+  <line x1="590" y1="650" x2="740" y2="650" stroke="none"/>
+
+  <!-- Arrow 6→7 -->
+  <line x1="390" y1="626" x2="390" y2="652" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,652 397,652 390,662" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 7 ═══════════════ -->
+  <rect x="40" y="664" width="96" height="56" rx="8" fill="#8b5cf6"/>
+  <text x="88" y="687" text-anchor="middle" font-size="10" font-weight="700" fill="white">LLM</text>
+  <text x="88" y="703" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">Llama-3.3-70B</text>
+  <rect x="146" y="664" width="594" height="56" rx="8" fill="#1e2130" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="164" y="688" font-size="14" font-weight="600" fill="white">Generate Human-Friendly Summary</text>
+  <text x="164" y="707" font-size="11" fill="#9ca3af">Drafts meeting announcement with best slots and participant context</text>
+
+  <!-- Arrow 7→8 -->
+  <line x1="390" y1="720" x2="390" y2="746" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,746 397,746 390,756" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 8 ═══════════════ -->
+  <rect x="40" y="758" width="96" height="56" rx="8" fill="#f59e0b"/>
+  <text x="88" y="781" text-anchor="middle" font-size="10" font-weight="700" fill="white">SYSTEM</text>
+  <text x="88" y="797" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">icalendar lib</text>
+  <rect x="146" y="758" width="594" height="56" rx="8" fill="#1e2130" stroke="#f59e0b" stroke-width="1"/>
+  <text x="164" y="782" font-size="14" font-weight="600" fill="white">Generate iCal (.ics) File</text>
+  <text x="164" y="801" font-size="11" fill="#9ca3af">RFC 5545 compliant, VTIMEZONE blocks included, ready for all calendar clients</text>
+
+  <!-- Arrow 8→9 -->
+  <line x1="390" y1="814" x2="390" y2="840" stroke="#4b5563" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="383,840 397,840 390,850" fill="#4b5563"/>
+
+  <!-- ═══════════════ STEP 9 ═══════════════ -->
+  <rect x="40" y="852" width="96" height="56" rx="8" fill="#3b82f6"/>
+  <text x="88" y="875" text-anchor="middle" font-size="10" font-weight="700" fill="white">HUMAN</text>
+  <text x="88" y="891" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.75)">Organizer</text>
+  <rect x="146" y="852" width="594" height="56" rx="8" fill="#1e2130" stroke="#3b82f6" stroke-width="1"/>
+  <text x="164" y="876" font-size="14" font-weight="600" fill="white">Organizer Reviews Results &amp; Downloads Invite</text>
+  <text x="164" y="895" font-size="11" fill="#9ca3af">Human-in-the-loop approval — no calendar action taken without explicit confirmation</text>
+
+  <!-- Footer note -->
+  <text x="390" y="940" text-anchor="middle" font-size="10" fill="#4b5563">LangGraph orchestrates steps 2–8 as a stateful graph with error recovery and MemorySaver checkpointing</text>
+  <text x="390" y="958" text-anchor="middle" font-size="10" fill="#4b5563">Configurable: Streamlit (demo) · Email parser · Slack bot · API endpoint</text>
+</svg>

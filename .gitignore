@@ -1,0 +1,61 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Database (runtime state — not for source control)
+*.db
+*.sqlite
+*.sqlite3
+contextcal.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Playwright / testing
+take_screenshots.py
+test_*.py
+*_test.py
+
+# Logs
+*.log
+logs/
+
+# Model cache (faster-whisper downloads)
+.cache/
+models/
+
+# Demo / scratch scripts
+demo_*.py
+scratch_*.py
+
+# Claude Code local settings
+.claude/

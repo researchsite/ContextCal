@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="580" viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>text { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }</style>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f1117"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="580" fill="url(#bg2)" rx="16"/>
+  <rect x="1" y="1" width="898" height="578" fill="none" stroke="#2d3250" stroke-width="1" rx="16"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="900" height="48" fill="#1e2130" rx="16"/>
+  <rect x="0" y="32" width="900" height="16" fill="#1e2130"/>
+  <text x="450" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="white">ContextCal — System Architecture</text>
+
+  <!-- ══════════════ LAYER 1: UI ══════════════ -->
+  <rect x="24" y="64" width="852" height="108" rx="10" fill="#1e2130" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="44" y="82" font-size="11" font-weight="700" fill="#3b82f6">UI LAYER — Streamlit (single-page, query-param routed)</text>
+
+  <!-- Admin Page -->
+  <rect x="36" y="90" width="252" height="70" rx="8" fill="#0f1117" stroke="#3b82f6" stroke-width="1"/>
+  <text x="162" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="white">🏢 Admin Page</text>
+  <text x="162" y="130" text-anchor="middle" font-size="10" fill="#9ca3af">Create session, manage responses</text>
+  <text x="162" y="146" text-anchor="middle" font-size="10" fill="#9ca3af">Generate &amp; view participant links</text>
+
+  <!-- Participant Page -->
+  <rect x="324" y="90" width="252" height="70" rx="8" fill="#0f1117" stroke="#3b82f6" stroke-width="1"/>
+  <text x="450" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="white">👤 Participant Page</text>
+  <text x="450" y="130" text-anchor="middle" font-size="10" fill="#9ca3af">Token-scoped response form</text>
+  <text x="450" y="146" text-anchor="middle" font-size="10" fill="#9ca3af">Text input + Whisper voice</text>
+
+  <!-- Results Page -->
+  <rect x="612" y="90" width="252" height="70" rx="8" fill="#0f1117" stroke="#3b82f6" stroke-width="1"/>
+  <text x="738" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="white">📊 Results Page</text>
+  <text x="738" y="130" text-anchor="middle" font-size="10" fill="#9ca3af">Overlap matrix, timezone grid</text>
+  <text x="738" y="146" text-anchor="middle" font-size="10" fill="#9ca3af">Summary + .ics download</text>
+
+  <!-- Arrow: UI → Agent -->
+  <line x1="450" y1="172" x2="450" y2="196" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ══════════════ LAYER 2: LANGGRAPH ══════════════ -->
+  <rect x="24" y="200" width="852" height="128" rx="10" fill="#1e2130" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="44" y="218" font-size="11" font-weight="700" fill="#8b5cf6">AGENT LAYER — LangGraph (stateful graph · MemorySaver checkpointing)</text>
+
+  <!-- Node boxes with arrows between them -->
+  <!-- Parse -->
+  <rect x="36" y="226" width="144" height="88" rx="8" fill="#0f1117" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="108" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#8b5cf6">parse</text>
+  <text x="108" y="267" text-anchor="middle" font-size="10" fill="white">LLM</text>
+  <text x="108" y="283" text-anchor="middle" font-size="9" fill="#9ca3af">Free-text →</text>
+  <text x="108" y="298" text-anchor="middle" font-size="9" fill="#9ca3af">JSON struct</text>
+
+  <!-- Arrow -->
+  <line x1="180" y1="270" x2="204" y2="270" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Normalize -->
+  <rect x="208" y="226" width="144" height="88" rx="8" fill="#0f1117" stroke="#10b981" stroke-width="1"/>
+  <text x="280" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">normalize</text>
+  <text x="280" y="267" text-anchor="middle" font-size="10" fill="white">Python</text>
+  <text x="280" y="283" text-anchor="middle" font-size="9" fill="#9ca3af">Local TZ →</text>
+  <text x="280" y="298" text-anchor="middle" font-size="9" fill="#9ca3af">UTC windows</text>
+
+  <!-- Arrow -->
+  <line x1="352" y1="270" x2="376" y2="270" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Overlap -->
+  <rect x="380" y="226" width="144" height="88" rx="8" fill="#0f1117" stroke="#10b981" stroke-width="1"/>
+  <text x="452" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">overlap</text>
+  <text x="452" y="267" text-anchor="middle" font-size="10" fill="white">Python</text>
+  <text x="452" y="283" text-anchor="middle" font-size="9" fill="#9ca3af">Interval</text>
+  <text x="452" y="298" text-anchor="middle" font-size="9" fill="#9ca3af">intersection</text>
+
+  <!-- Arrow -->
+  <line x1="524" y1="270" x2="548" y2="270" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Summarize -->
+  <rect x="552" y="226" width="144" height="88" rx="8" fill="#0f1117" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="624" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#8b5cf6">summarize</text>
+  <text x="624" y="267" text-anchor="middle" font-size="10" fill="white">LLM</text>
+  <text x="624" y="283" text-anchor="middle" font-size="9" fill="#9ca3af">Slots →</text>
+  <text x="624" y="298" text-anchor="middle" font-size="9" fill="#9ca3af">prose summary</text>
+
+  <!-- Arrow -->
+  <line x1="696" y1="270" x2="720" y2="270" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- iCal -->
+  <rect x="724" y="226" width="140" height="88" rx="8" fill="#0f1117" stroke="#f59e0b" stroke-width="1"/>
+  <text x="794" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">ical</text>
+  <text x="794" y="267" text-anchor="middle" font-size="10" fill="white">System</text>
+  <text x="794" y="283" text-anchor="middle" font-size="9" fill="#9ca3af">RFC 5545</text>
+  <text x="794" y="298" text-anchor="middle" font-size="9" fill="#9ca3af">.ics file</text>
+
+  <!-- Arrow: Agent → Services -->
+  <line x1="450" y1="328" x2="450" y2="352" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ══════════════ LAYER 3: SERVICES ══════════════ -->
+  <rect x="24" y="356" width="852" height="100" rx="10" fill="#1e2130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="44" y="374" font-size="11" font-weight="700" fill="#f59e0b">SERVICES LAYER</text>
+
+  <!-- Nebius LLM -->
+  <rect x="36" y="382" width="196" height="62" rx="8" fill="#0f1117" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="134" y="406" text-anchor="middle" font-size="12" font-weight="600" fill="white">Nebius AI Studio</text>
+  <text x="134" y="424" text-anchor="middle" font-size="10" fill="#9ca3af">Llama-3.3-70B-Instruct</text>
+  <text x="134" y="438" text-anchor="middle" font-size="9" fill="#8b5cf6">Parse · Summarize</text>
+
+  <!-- Whisper -->
+  <rect x="248" y="382" width="196" height="62" rx="8" fill="#0f1117" stroke="#3b82f6" stroke-width="1"/>
+  <text x="346" y="406" text-anchor="middle" font-size="12" font-weight="600" fill="white">faster-whisper</text>
+  <text x="346" y="424" text-anchor="middle" font-size="10" fill="#9ca3af">Local CPU · base model</text>
+  <text x="346" y="438" text-anchor="middle" font-size="9" fill="#3b82f6">Voice → Text (STT)</text>
+
+  <!-- Python Tools -->
+  <rect x="460" y="382" width="196" height="62" rx="8" fill="#0f1117" stroke="#10b981" stroke-width="1"/>
+  <text x="558" y="406" text-anchor="middle" font-size="12" font-weight="600" fill="white">Python Tools</text>
+  <text x="558" y="424" text-anchor="middle" font-size="10" fill="#9ca3af">pytz · icalendar · datetime</text>
+  <text x="558" y="438" text-anchor="middle" font-size="9" fill="#10b981">TZ Normalize · iCal Gen</text>
+
+  <!-- SQLite -->
+  <rect x="672" y="382" width="192" height="62" rx="8" fill="#0f1117" stroke="#f59e0b" stroke-width="1"/>
+  <text x="768" y="406" text-anchor="middle" font-size="12" font-weight="600" fill="white">SQLite</text>
+  <text x="768" y="424" text-anchor="middle" font-size="10" fill="#9ca3af">sessions · participants</text>
+  <text x="768" y="438" text-anchor="middle" font-size="9" fill="#f59e0b">Persistent State Store</text>
+
+  <!-- Arrow: Services → Data -->
+  <line x1="450" y1="456" x2="450" y2="480" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ══════════════ LAYER 4: INPUT/OUTPUT ══════════════ -->
+  <rect x="24" y="484" width="852" height="76" rx="10" fill="#1e2130" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="44" y="502" font-size="11" font-weight="700" fill="#6b7280">INPUT / OUTPUT</text>
+
+  <rect x="36" y="510" width="196" height="38" rx="6" fill="#0f1117" stroke="#6b7280" stroke-width="1"/>
+  <text x="134" y="534" text-anchor="middle" font-size="11" fill="#9ca3af">Free-text · Voice · Any Language</text>
+
+  <rect x="248" y="510" width="196" height="38" rx="6" fill="#0f1117" stroke="#6b7280" stroke-width="1"/>
+  <text x="346" y="534" text-anchor="middle" font-size="11" fill="#9ca3af">Token links (email / Slack / SMS)</text>
+
+  <rect x="460" y="510" width="196" height="38" rx="6" fill="#0f1117" stroke="#6b7280" stroke-width="1"/>
+  <text x="558" y="534" text-anchor="middle" font-size="11" fill="#9ca3af">Overlap matrix + AI summary</text>
+
+  <rect x="672" y="510" width="192" height="38" rx="6" fill="#0f1117" stroke="#6b7280" stroke-width="1"/>
+  <text x="768" y="534" text-anchor="middle" font-size="11" fill="#9ca3af">.ics calendar invite download</text>
+</svg>
